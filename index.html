@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#164e63"><meta name="description" content="看護師のための学び直し・暗記トレーニングアプリ">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>Nurse Memory</title><link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="topbar"><div class="brand"><div class="logo">N<span>+</span></div><div><strong>Nurse Memory</strong><small>看護・医療を、毎日の力に。</small></div></div><button id="installBtn" class="install hidden">ホーム画面に追加</button></header>
+<main>
+<section id="home" class="page active">
+  <div class="welcome"><p class="eyebrow">YOUR STUDY SPACE</p><h1>今日も一歩ずつ。<br><em>知識を、現場の自信に。</em></h1><p>短い時間でも、続けることが力になります。</p></div>
+  <div class="stats">
+    <article><span>今日の学習</span><strong id="todayCount">0</strong><small>問</small></article>
+    <article><span>覚えたカード</span><strong id="knownCount">0</strong><small>/ 20</small></article>
+    <article><span>復習リスト</span><strong id="weakCount">0</strong><small>問</small></article>
+  </div>
+  <h2>学習メニュー</h2>
+  <div class="menu-grid">
+    <button class="menu-card teal" data-go="cards"><span class="menu-icon">▤</span><b>カード学習</b><small>めくって覚える</small><span class="arrow">→</span></button>
+    <button class="menu-card blue" data-go="quiz"><span class="menu-icon">✓</span><b>4択クイズ</b><small>理解度をチェック</small><span class="arrow">→</span></button>
+    <button class="menu-card orange" data-go="review"><span class="menu-icon">↻</span><b>苦手・間違い復習</b><small>弱点を重点的に</small><span class="arrow">→</span></button>
+    <button class="menu-card purple" data-go="progress"><span class="menu-icon">▥</span><b>学習記録</b><small>毎日の積み重ね</small><span class="arrow">→</span></button>
+  </div>
+  <div class="notice"><b>📌 今日のひとこと</b><p>「わかったつもり」を「説明できる」に。答えを見たあと、理由まで声に出してみましょう。</p></div>
+</section>
+
+<section id="cards" class="page">
+  <div class="section-head"><div><p class="eyebrow">FLASH CARDS</p><h1>カード学習</h1></div><span id="cardPosition" class="counter">1 / 20</span></div>
+  <div class="filter-row"><select id="cardFilter"><option value="all">すべての教材</option><option value="weak">苦手・未習得のみ</option><option value="unknown">未判定のみ</option></select><span id="cardCategory" class="tag">バイタルサイン</span></div>
+  <button id="flashcard" class="flashcard"><span class="card-label">QUESTION</span><strong id="cardQuestion"></strong><span id="cardAnswer" class="answer hidden"></span><span id="tapHint">タップして答えを見る</span></button>
+  <div class="card-actions"><button id="prevCard" class="btn light">← 前へ</button><button id="flipCard" class="btn primary">答えを見る</button><button id="nextCard" class="btn light">次へ →</button></div>
+  <div id="judgeRow" class="judge-row hidden"><button id="markWeak" class="btn danger">もう一度</button><button id="markKnown" class="btn success">覚えた！</button></div>
+  <p class="helper">回答後に「覚えた！」または「もう一度」を選ぶと、復習リストと学習記録に反映されます。</p>
+</section>
+
+<section id="quiz" class="page">
+  <div class="section-head"><div><p class="eyebrow">QUICK QUIZ</p><h1>4択クイズ</h1></div><span id="quizPosition" class="counter">1 / 10</span></div>
+  <div class="filter-row"><select id="quizFilter"><option value="all">すべてから出題</option><option value="weak">苦手・未習得から出題</option></select><button id="newQuiz" class="text-button">出題を作り直す ↻</button></div>
+  <div class="quiz-card"><span class="card-label">QUESTION</span><h2 id="quizQuestion"></h2><div id="choices" class="choices"></div><div id="quizFeedback" class="feedback hidden"></div></div>
+  <div class="quiz-footer"><button id="nextQuiz" class="btn primary" disabled>次の問題へ →</button></div>
+  <p class="helper">正解・不正解は自動で記録されます。不正解の問題は復習リストに追加されます。</p>
+</section>
+
+<section id="review" class="page">
+  <div class="section-head"><div><p class="eyebrow">REVIEW LIST</p><h1>苦手・間違い復習</h1></div></div>
+  <p class="intro">「もう一度」にしたカードや、クイズで間違えた問題をまとめています。</p>
+  <div id="reviewList" class="review-list"></div>
+</section>
+
+<section id="progress" class="page">
+  <div class="section-head"><div><p class="eyebrow">YOUR PROGRESS</p><h1>学習記録</h1></div></div>
+  <div class="progress-summary"><div><span>累計回答数</span><b id="totalAnswered">0</b></div><div><span>正答率</span><b id="accuracy">—</b></div><div><span>習得済み</span><b id="mastered">0 / 20</b></div></div>
+  <h2>直近7日間</h2><div id="weekChart" class="week-chart"></div>
+  <h2>教材の習得状況</h2><div id="categoryProgress" class="category-progress"></div>
+  <div class="data-actions"><button id="exportData" class="btn light">学習データを書き出す</button><label class="btn light file-label">データを読み込む<input type="file" id="importData" accept="application/json"></label></div>
+  <p class="helper">学習記録はこの端末のブラウザ内に保存されます。ブラウザのデータ削除や端末変更に備え、定期的に書き出してください。</p>
+</section>
+
+<section id="settings" class="page">
+ <div class="section-head"><div><p class="eyebrow">SETTINGS</p><h1>アプリについて</h1></div></div>
+ <div class="settings-card"><h3>Nurse Memory</h3><p>看護師の学び直しを支える個人用学習アプリです。</p><p>教材数：基礎暗記カード 20問</p><p>オフライン利用：初回アクセス後、対応ブラウザで利用できます。</p></div>
+ <div class="settings-card"><h3>学習データ</h3><p>記録は端末内に保存され、外部サーバーには送信されません。別の端末との自動同期はありません。</p><button id="resetData" class="btn danger-outline">学習記録をリセット</button></div>
+ <p class="disclaimer">本アプリは学習補助を目的としています。基準値や手順は患者背景・施設基準・最新のガイドラインで異なる場合があります。実際の臨床判断では所属施設の手順書、医師の指示、最新資料を確認してください。</p>
+</section>
+</main>
+<nav class="bottom-nav">
+<button class="nav-item active" data-go="home"><span>⌂</span>ホーム</button>
+<button class="nav-item" data-go="cards"><span>▤</span>カード</button>
+<button class="nav-item" data-go="quiz"><span>✓</span>クイズ</button>
+<button class="nav-item" data-go="review"><span>↻</span>復習</button>
+<button class="nav-item" data-go="settings"><span>⚙</span>設定</button>
+</nav>
+<div id="toast" class="toast"></div>
+<script src="./app.js"></script>
+</body></html>
